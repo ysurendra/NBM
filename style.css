@@ -1,0 +1,86 @@
+@font-face{font-family:Anton;src:url(assets/anton-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--blue:#003f98;--deep:#032a5e;--green:#93c204;--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 17px/1.5 Inter,system-ui,sans-serif;color:#fff;background:var(--deep)}
+[hidden]{display:none!important}
+
+/* --hz is the horizon: scene.js draws the sea line at exactly this height */
+.stage{--hz:56%;position:relative;overflow:hidden;min-height:max(100svh,700px);display:grid;grid-template-rows:56fr 44fr;
+  background:linear-gradient(#a9cdea,#f6efe4 56%,#5f8fbd 56%,#04285a)}
+#sea{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}
+.live #sea{opacity:1}
+.flat-logo{position:absolute;width:50%;left:46%;bottom:32%}
+.live .flat-logo{display:none}
+.scrim{position:absolute;inset:56% 0 0;pointer-events:none;background:linear-gradient(90deg,rgb(3 36 84/.74),rgb(3 36 84/.5) 36%,transparent 62%);
+  mask-image:linear-gradient(transparent,#000 34%)}
+
+.above,.below{position:relative;padding-inline:var(--pad);max-width:calc(43vw + 20px)}
+.above{align-self:end;color:var(--blue)}
+.line{margin:0 0 .7em;font-size:clamp(17px,1.5vw,22px)}
+h1{margin:0;font-size:clamp(56px,11vw,210px);font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08;letter-spacing:.03em;margin-left:-.04em;padding-bottom:.02em}
+.below{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding-block:clamp(34px,6vh,64px) clamp(22px,4vh,40px)}
+
+
+.mails p:first-child{margin:0 0 6px}
+.mails a{display:block;width:fit-content;padding:5px 0;color:#fff;font-size:clamp(16px,1.7vw,24px);text-underline-offset:5px;text-decoration:underline;text-decoration-color:#fff;text-decoration-thickness:1px;transition:color .2s,text-decoration-color .2s}
+.mails a:hover{color:var(--green);text-decoration-color:var(--green)}
+.note{margin:10px 0 0;min-height:1.5em;font-size:15px}
+
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:16px}
+nav a{color:#fff;text-underline-offset:5px;text-decoration:underline;text-decoration-color:#fff;text-decoration-thickness:1px;padding:9px 0;transition:color .2s,text-decoration-color .2s}
+nav a:hover{color:var(--green);text-decoration-color:var(--green)}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:3px}
+
+.above>*,.below>*{animation:in 1s cubic-bezier(.2,.7,.2,1) backwards}
+h1{animation-delay:.15s!important}
+.below>*{animation-delay:.45s}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+
+/* Phone and portrait tablet: logo on top, everything else on the water */
+/* This condition must match the one in scene.js */
+@media(max-width:820px) and (max-aspect-ratio:13/10),(max-aspect-ratio:1/1){
+  .stage{--hz:30%;grid-template-rows:54fr 46fr;min-height:max(100svh,540px);background:linear-gradient(#a9cdea,#f6efe4 30%,#5f8fbd 30%,#04285a)}
+  .above{align-self:end;color:#fff}
+  .above,.below{max-width:640px}
+  .above{display:flex;flex-direction:column-reverse}
+  .line{margin:.7em 0 0}
+  h1{font-size:clamp(48px,16.2vw,132px)}
+  h1 br{display:none}
+  h1{white-space:nowrap}
+  .mails a{padding:8px 0;font-size:clamp(15px,4.6vw,24px)}
+  .scrim{inset:35% 0 0;background:linear-gradient(transparent,rgb(3 36 84/.62) 24%,rgb(3 36 84/.75));mask-image:none}
+  .flat-logo{width:86%;left:7%;bottom:62%}
+  .below{padding-top:26px;gap:16px}
+  nav{gap:0 clamp(9px,3.6vw,14px);font-size:clamp(14px,4.4vw,15px)}
+}
+/* Larger portrait screens: keep the heading clear of the logo */
+@media(min-width:600px) and (max-aspect-ratio:1/1){
+  .stage{grid-template-rows:58fr 42fr}
+  h1{font-size:clamp(48px,14vw,120px)}
+}
+/* Short phones: same, and no space held for the empty note */
+@media(max-height:700px) and (max-width:599px) and (max-aspect-ratio:1/1){
+  .stage{grid-template-rows:58fr 42fr}
+  .note:empty{display:none}
+}
+/* Short landscape windows */
+@media(max-height:780px) and (min-aspect-ratio:1/1){
+  .stage{min-height:max(100svh,500px)}
+  .below{gap:8px;padding-block:26px 12px}
+  .note{min-height:0;margin-top:6px}
+  h1{font-size:min(11vw,20vh)}
+}
+/* Phone held sideways: everything fits on one screen */
+@media(max-height:500px) and (min-aspect-ratio:13/10){
+  .stage{min-height:max(100svh,320px)}
+  .line{font-size:15px;margin-bottom:.3em}
+  h1{font-size:max(19vh,56px)}
+  .below{gap:4px;padding-block:14px 8px}
+  .mails p:first-child{margin-bottom:2px;font-size:15px}
+  .mails a{padding:3px 0;font-size:clamp(12px,2vw,18px);text-underline-offset:3px}
+  .note:empty{display:none}
+  nav{flex-wrap:nowrap;width:max-content;gap:0 14px;font-size:14px}
+  nav a{padding:6px 0;text-underline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

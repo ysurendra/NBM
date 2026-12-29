@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coming soon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A new name on the water. Launching soon.">
+<meta name="theme-color" content="#003f98">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+<script>
+/* ===== EDIT ONLY THIS PART ===== */
+window.SITE = {
+  // Fill these in. Example whatsapp: '919812345678' (country code, no + or spaces)
+  whatsapp: '',
+  phone: '',
+  instagram: '',   // full link, https://...
+  facebook: '',    // full link, https://...
+
+  // true: buttons without details still show (for preview).
+  // Set to false before going live and empty ones disappear.
+  showEmpty: true
+};
+/* ================================ */
+</script>
+</head>
+<body>
+<main class="stage" id="stage">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <img class="flat-logo" src="assets/logo.svg" alt="">
+  <div class="scrim"></div>
+
+  <div class="above">
+    <p class="line">A new name on the water.</p>
+    <h1>Coming <br>soon</h1>
+  </div>
+
+  <div class="below">
+    <div class="mails">
+      <p>Email us</p>
+      <a href="mailto:contact@nbmgreenrecycling.com">contact@nbmgreenrecycling.com</a>
+      <a href="mailto:management@nbmgreenrecycling.com">management@nbmgreenrecycling.com</a>
+      <p class="note" id="note" role="status"></p>
+    </div>
+    <nav id="links" aria-label="Contact and social"></nav>
+  </div>
+</main>
+<script src="page.js"></script>
+<script src="vendor/three-ocean.js"></script>
+<script src="assets/water-normals.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
